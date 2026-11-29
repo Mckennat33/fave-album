@@ -1,5 +1,4 @@
 import express from 'express';
-import { searchAlbums, getAlbum } from './itunes.js';
 import { getFavorites, addFavorite, removeFavorite } from './db.js';
 import { searchAlbums, getAlbumTracks } from './itunes.js';
 
@@ -8,7 +7,7 @@ const PORT = 3001;
 
 app.use(express.json());
 
-// ----- test route -----
+// ----- iTunes routes -----
 // Search iTunes for albums: /api/search?q=radiohead
 app.get('/api/search', async (req, res) => {
   const q = req.query.q?.trim();
@@ -31,21 +30,9 @@ app.get('/api/albums/:id/tracks', async (req, res) => {
   }
 });
 
+// ----- test route -----
 app.get('/api/hello', (req, res) => {
   res.json({ message: 'Server is working!' });
-});
-
-// ----- iTunes routes -----
-app.get('/api/search', async (req, res) => {
-  const q = req.query.q;
-  if (!q) return res.json([]);
-  res.json(await searchAlbums(q));
-});
-
-app.get('/api/albums/:id', async (req, res) => {
-  const album = await getAlbum(req.params.id);
-  if (!album) return res.status(404).json({ error: 'Album not found' });
-  res.json(album);
 });
 
 // ----- favorites routes -----
