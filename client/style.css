@@ -1,0 +1,335 @@
+/* ==============================
+   COLORS - change these to re-theme the whole site
+   ============================== */
+:root {
+  --blue: #1e5aa8;
+  --blue-dark: #164580;
+  --blue-light: #e8f0fb;
+  --white: #ffffff;
+  --gray-bg: #f4f6f9;
+  --gray-border: #d5dbe3;
+  --text: #222222;
+  --text-light: #666666;
+}
+
+
+/* ==============================
+   BASICS
+   ============================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--gray-bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+
+/* ==============================
+   HEADER
+   ============================== */
+.header {
+  background-color: var(--blue);
+  color: var(--white);
+  padding: 15px 0;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 24px;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+}
+
+.tab {
+  background: none;
+  border: 1px solid var(--white);
+  color: var(--white);
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.tab.active {
+  background-color: var(--white);
+  color: var(--blue);
+}
+
+
+/* ==============================
+   MAIN
+   ============================== */
+.main {
+  padding-top: 30px;
+  padding-bottom: 40px;
+}
+
+.section-title {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: var(--blue-dark);
+}
+
+
+/* ==============================
+   SEARCH BAR
+   ============================== */
+.search-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.search-input {
+  flex: 1;
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1px solid var(--gray-border);
+  border-radius: 4px;
+}
+
+.search-input:focus {
+  outline: 2px solid var(--blue);
+}
+
+
+/* ==============================
+   BUTTONS
+   ============================== */
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  font-size: 14px;
+  border-radius: 4px;
+  border: 1px solid var(--blue);
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: var(--blue);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background-color: var(--blue-dark);
+}
+
+.btn-outline {
+  background-color: var(--white);
+  color: var(--blue);
+}
+
+.btn-outline:hover {
+  background-color: var(--blue-light);
+}
+
+.btn-added {
+  background-color: var(--blue-light);
+  color: var(--blue);
+}
+
+
+/* ==============================
+   ALBUM GRID + CARDS
+   ============================== */
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.album-card {
+  background-color: var(--white);
+  border: 1px solid var(--gray-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.album-cover {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+}
+
+.album-info {
+  padding: 12px;
+}
+
+.album-title {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.album-artist {
+  font-size: 14px;
+  color: var(--text-light);
+  margin-bottom: 10px;
+}
+
+
+/* ==============================
+   ALBUM DETAIL POPUP
+   ============================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal {
+  position: relative;
+  background-color: var(--white);
+  border-radius: 6px;
+  padding: 25px;
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 25px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+  color: var(--text-light);
+}
+
+.modal-cover {
+  width: 100%;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.modal-title {
+  font-size: 20px;
+}
+
+.modal-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal-right h3 {
+  color: var(--blue-dark);
+  margin-bottom: 10px;
+}
+
+
+/* ==============================
+   TRACK LIST
+   ============================== */
+.track-list {
+  list-style: none;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-bottom: 1px solid var(--gray-border);
+}
+
+.track:hover {
+  background-color: var(--blue-light);
+}
+
+.track-num {
+  width: 20px;
+  color: var(--text-light);
+}
+
+.track-name {
+  flex: 1;
+}
+
+.track-time {
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+.btn-play {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--blue);
+  background-color: var(--white);
+  color: var(--blue);
+  cursor: pointer;
+}
+
+.btn-play:hover {
+  background-color: var(--blue);
+  color: var(--white);
+}
+
+
+/* ==============================
+   FOOTER
+   ============================== */
+.footer {
+  background-color: var(--white);
+  border-top: 1px solid var(--gray-border);
+  padding: 15px 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+
+/* ==============================
+   MOBILE
+   ============================== */
+@media (max-width: 650px) {
+  .header-inner {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modal {
+    grid-template-columns: 1fr;
+  }
+}
