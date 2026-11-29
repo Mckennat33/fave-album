@@ -1,11 +1,31 @@
 import express from 'express';
+import { searchAlbums, getAlbum } from './itunes.js';
 import { getFavorites, addFavorite, removeFavorite } from './db.js';
 
 const app = express();
 const PORT = 3001;
 
-app.use(express.json()); // lets the server read JSON request bodies
+app.use(express.json());
 
+// ----- test route -----
+app.get('/api/hello', (req, res) => {
+  res.json({ message: 'Server is working!' });
+});
+
+// ----- iTunes routes -----
+app.get('/api/search', async (req, res) => {
+  const q = req.query.q;
+  if (!q) return res.json([]);
+  res.json(await searchAlbums(q));
+});
+
+app.get('/api/albums/:id', async (req, res) => {
+  const album = await getAlbum(req.params.id);
+  if (!album) return res.status(404).json({ error: 'Album not found' });
+  res.json(album);
+});
+
+// ----- favorites routes -----
 app.get('/api/favorites', async (req, res) => {
   res.json(await getFavorites());
 });
@@ -24,10 +44,7 @@ app.delete('/api/favorites/:id', async (req, res) => {
   res.status(204).end();
 });
 
-app.get('/api/hello', (req, res) => {
-  res.json({ message: 'Server is working!' });
-});
-
+// ----- start server (always last) -----
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
