@@ -1,5 +1,6 @@
-// One album tile. Clicking the cover opens the details popup;
-// the button adds it to favorites, or removes it if it's already added.
+// One album tile. Clicking the cover opens the details popup.
+// Not on your list: shows "+ Add".
+// On your list: shows an "✓ Added" label plus a Remove button.
 export default function AlbumCard({ album, isFavorite, onAdd, onRemove, onOpen }) {
   return (
     <div className="album-card">
@@ -16,20 +17,20 @@ export default function AlbumCard({ album, isFavorite, onAdd, onRemove, onOpen }
           {album.year && ` · ${album.year}`}
         </p>
 
-        {isFavorite ? (
-          <button
-            type="button"
-            className="btn btn-added"
-            title="Remove from My Albums"
-            onClick={() => onRemove(album)}
-          >
-            ✓ Added
-          </button>
-        ) : (
-          <button type="button" className="btn btn-primary" onClick={() => onAdd(album)}>
-            + Add
-          </button>
-        )}
+        <div className="card-buttons">
+          {isFavorite ? (
+            <>
+              <span className="btn btn-added">✓ Added</span>
+              <button type="button" className="btn btn-remove" onClick={() => onRemove(album)}>
+                Remove
+              </button>
+            </>
+          ) : (
+            <button type="button" className="btn btn-primary" onClick={() => onAdd(album)}>
+              + Add
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

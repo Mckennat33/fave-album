@@ -10,6 +10,8 @@
   --gray-border: #d5dbe3;
   --text: #222222;
   --text-light: #666666;
+  --red: #b3261e;
+  --red-light: #fdecea;
 }
 
 
@@ -148,6 +150,24 @@ body {
 .btn-added {
   background-color: var(--blue-light);
   color: var(--blue);
+  cursor: default; /* it's a label now, not something to click */
+}
+
+.btn-remove {
+  background-color: var(--white);
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.btn-remove:hover {
+  background-color: var(--red-light);
+}
+
+/* Add / Added + Remove buttons on each card, side by side */
+.card-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 

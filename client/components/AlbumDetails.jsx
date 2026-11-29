@@ -64,9 +64,12 @@ export default function AlbumDetails({ album, tracks, isFavorite, onAdd, onRemov
 
           <div className="modal-buttons">
             {isFavorite ? (
-              <button type="button" className="btn btn-added" onClick={() => onRemove(album)}>
-                ✓ In My Albums (remove)
-              </button>
+              <>
+                <span className="btn btn-added">✓ In My Albums</span>
+                <button type="button" className="btn btn-remove" onClick={() => onRemove(album)}>
+                  Remove from My Albums
+                </button>
+              </>
             ) : (
               <button type="button" className="btn btn-primary" onClick={() => onAdd(album)}>
                 + Add to My Albums
